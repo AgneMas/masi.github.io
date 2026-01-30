@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — UX/UI Portfolio</title>
+  <meta name="description" content="UX/UI designer portfolio: case studies, process, and contact." />
+
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --text:#e9eefb;
+      --muted: rgba(233,238,251,.72);
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+
+      --a1:#7c3aed; /* purple */
+      --a2:#06b6d4; /* cyan */
+      --a3:#22c55e; /* green */
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(124,58,237,.35), transparent 55%),
+        radial-gradient(900px 450px at 90% 10%, rgba(6,182,212,.30), transparent 50%),
+        radial-gradient(800px 500px at 50% 110%, rgba(34,197,94,.18), transparent 55%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    /* Layout */
+    .container{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    /* Top nav */
+    .nav{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(11,15,23,.9), rgba(11,15,23,.55));
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      box-shadow: 0 0 0 4px rgba(124,58,237,.15);
+    }
+    .nav-links{
+      display:flex; gap:14px; flex-wrap:wrap;
+      align-items:center; justify-content:flex-end;
+    }
+    .chip{
+      padding:10px 12px; border-radius:999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      font-size:14px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.18);
+      text-decoration:none;
+    }
+    .chip.primary{
+      border-color: rgba(6,182,212,.35);
+      background: linear-gradient(135deg, rgba(6,182,212,.18), rgba(124,58,237,.16));
+    }
+
+    /* Hero */
+    .hero{ padding: 56px 0 18px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .card{
+      background: linear-gradient(180deg, var(--panel), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card{ padding: 28px; position:relative; overflow:hidden; }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(500px 240px at 10% 20%, rgba(124,58,237,.22), transparent 55%),
+        radial-gradient(500px 240px at 90% 0%, rgba(6,182,212,.18), transparent 55%);
+      pointer-events:none;
+    }
+    .hero-card > *{ position:relative; }
+    .kicker{
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1{
+      margin: 10px 0 12px;
+      font-size: clamp(30px, 4.2vw, 52px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    .lead{
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 60ch;
+      margin:0 0 18px;
+    }
+    .cta-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top: 18px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.20);
+      text-decoration:none;
+    }
+    .btn.primary{
+      border-color: rgba(124,58,237,.40);
+      background: linear-gradient(135deg, rgba(124,58,237,.28), rgba(6,182,212,.20));
+    }
+    .btn svg{ width:18px; height:18px; opacity:.9; }
+
+    .side-card{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .stat{
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+    .stat .label{ color: var(--muted); font-size: 13px; }
+    .stat .value{ font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .mini{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .pill{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      white-space:nowrap;
+    }
+
+    /* Section */
+    section{ padding: 28px 0; }
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px;
+      margin-bottom: 14px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing: -.02em;
+    }
+    .section-head p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Filters */
+    .filters{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .input{
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      min-width: 220px;
+      outline:none;
+    }
+    .input::placeholder{ color: rgba(233,238,251,.45); }
+
+    /* Projects */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .project{
+      grid-column: span 6;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      cursor:pointer;
+    }
+    .project:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.18);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    }
+    .thumb{
+      height: 160px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(120px 120px at 20% 30%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(140px 120px at 80% 30%, rgba(6,182,212,.35), transparent 60%),
+        radial-gradient(200px 160px at 50% 110%, rgba(34,197,94,.20), transparent 60%),
+        rgba(255,255,255,.03);
+      margin-bottom: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb:after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.22));
+    }
+    .proj-top{
+      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+      margin-bottom: 6px;
+    }
+    .project h3{ margin:0; font-size: 18px; letter-spacing:-.01em; }
+    .meta{
+      color: var(--muted);
+      font-size: 13px;
+      margin: 8px 0 12px;
+      line-height: 1.5;
+    }
+    .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+    .tag{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: rgba(233,238,251,.78);
+    }
+
+    /* About */
+    .about{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .about .card{ padding: 20px; }
+    .about ul{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer{
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .foot{
+      display:flex; flex-wrap:wrap; gap:12px;
+      align-items:center; justify-content:space-between;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center; justify-content:center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal[aria-hidden="false"]{ display:flex; }
+    .modal-panel{
+      width: min(820px, 100%);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(11,15,23,.92);
+      box-shadow: 0 20px 70px rgba(0,0,0,.55);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+    }
+    .modal-head{
+      display:flex; justify-content:space-between; align-items:flex-start;
+      gap:12px;
+      padding: 16px 16px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title{ margin:0; font-size: 18px; }
+    .modal-close{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+    }
+    .modal-body{ padding: 16px; }
+    .modal-body p{ color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .box{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .box h4{ margin:0 0 8px; font-size: 14px; }
+    .box ul{ margin:0; padding-left: 18px; color: var(--muted); line-height: 1.7; }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .project{ grid-column: span 12; }
+      .about{ grid-template-columns: 1fr; }
+      .split{ grid-template-columns: 1fr; }
+      .nav-links{ justify-content:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Your Name</span>
+        </div>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="chip" href="#work">Work</a>
+          <a class="chip" href="#about">About</a>
+          <a class="chip" href="#contact">Contact</a>
+          <a class="chip primary" href="#" id="downloadResume">Resume</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="card hero-card">
+            <div class="kicker">UX/UI Designer • Product Thinking • Systems</div>
+            <h1>I design simple flows that feel effortless.</h1>
+            <p class="lead">
+              Portfolio of UX/UI case studies: research, IA, wireframes, prototyping, and high-fidelity UI.
+              I focus on clarity, conversion, and delightful details.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn primary" href="#work">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                View case studies
+              </a>
+
+              <a class="btn" href="#contact">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 8l8 5 8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 8v10h16V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Contact
+              </a>
+
+              <a class="btn" href="https://www.figma.com" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2a4 4 0 1 0 0 8V2Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 10a4 4 0 1 1 0 8v-8Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 10h4a4 4 0 1 0 0-8h-4v8Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M8 10a4 4 0 1 0 0-8h4v8H8Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M8 10h4v4a4 4 0 1 1-4-4Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Figma
+              </a>
+            </div>
+          </div>
+
+          <aside class="card side-card" aria-label="Highlights">
+            <div class="stat">
+              <div class="mini">
+                <div>
+                  <div class="label">Focus</div>
+                  <div class="value">Mobile & Web UX</div>
+                </div>
+                <span class="pill">Available</span>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="label">Strengths</div>
+              <div class="value">Clarity • Systems • IA</div>
+            </div>
+            <div class="stat">
+              <div class="label">Tooling</div>
+              <div class="value">Figma • FigJam • GA</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Selected work</h2>
+            <p>Click a project for details. Add links/screens later.</p>
+          </div>
+          <div class="filters" role="search">
+            <input class="input" id="search" placeholder="Search projects (e.g., onboarding)" aria-label="Search projects" />
+            <select class="input" id="category" aria-label="Filter by category">
+              <option value="all">All</option>
+              <option value="Mobile">Mobile</option>
+              <option value="Web">Web</option>
+              <option value="Design System">Design System</option>
+              <option value="Research">Research</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid" id="projectGrid">
+          <!-- Project cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About</h2>
+            <p>Short, honest, and process-driven.</p>
+          </div>
+        </div>
+
+        <div class="about">
+          <div class="card">
+            <h3 style="margin:0 0 10px;">How I work</h3>
+            <p class="meta" style="margin:0;">
+              I start with the problem and constraints, map the journey, validate with quick research,
+              then iterate from low-fi to polished UI.
+            </p>
+            <ul>
+              <li>Define success metrics + constraints</li>
+              <li>Journey mapping + IA</li>
+              <li>Wireframes → prototype → usability checks</li>
+              <li>UI system + handoff notes</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 10px;">What I care about</h3>
+            <p class="meta" style="margin:0;">
+              Clear hierarchy, predictable patterns, accessible design, and fast feedback loops.
+            </p>
+            <ul>
+              <li>Accessibility from day one</li>
+              <li>Microcopy that reduces anxiety</li>
+              <li>Design systems that scale</li>
+              <li>Collaboration with devs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>Let’s build something that users actually enjoy.</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding:20px;">
+          <div class="grid" style="gap:12px;">
+            <div class="project" style="grid-column: span 7; cursor:default;">
+              <h3 style="margin:0 0 8px;">Send a message</h3>
+              <p class="meta" style="margin:0 0 12px;">
+                This is a simple mailto form (no backend). Replace the email address in the code.
+              </p>
+
+              <form id="contactForm">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                  <input class="input" name="name" placeholder="Name" required />
+                  <input class="input" name="email" placeholder="Email" type="email" required />
+                </div>
+                <div style="height:10px;"></div>
+                <input class="input" name="subject" placeholder="Subject" required />
+                <div style="height:10px;"></div>
+                <textarea class="input" name="message" placeholder="Message" rows="5" style="resize:vertical;" required></textarea>
+                <div style="height:12px;"></div>
+                <button class="btn primary" type="submit">Email me</button>
+              </form>
+            </div>
+
+            <div class="project" style="grid-column: span 5; cursor:default;">
+              <h3 style="margin:0 0 8px;">Links</h3>
+              <p class="meta" style="margin:0 0 12px;">
+                Replace these with your own URLs.
+              </p>
+              <div class="tags" style="margin-bottom:10px;">
+                <a class="tag" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a class="tag" href="#" target="_blank" rel="noreferrer">Dribbble</a>
+                <a class="tag" href="#" target="_blank" rel="noreferrer">Behance</a>
+                <a class="tag" href="#" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+              <div class="box">
+                <h4>Availability</h4>
+                <ul>
+                  <li>Freelance: limited</li>
+                  <li>Full-time: open</li>
+                  <li>Timezone: EET</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>© <span id="year"></span> Your Name. Built with plain HTML/CSS/JS.</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="modalTitle">Project Title</h3>
+          <div class="tags" id="modalTags" style="margin-top:8px;"></div>
+        </div>
+        <button class="modal-close" id="modalClose" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---- EDIT THESE PROJECTS ----
+    const PROJECTS = [
+      {
+        title: "Onboarding redesign for a wellness app",
+        category: "Mobile",
+        year: "2026",
+        summary: "Reduced drop-off by simplifying steps, clarifying value, and tightening microcopy.",
+        tags: ["Onboarding", "UX", "UI", "A/B Testing"],
+        details: {
+          problem: "Users dropped early due to long onboarding and unclear next steps.",
+          role: "UX/UI, copy, prototype, handoff.",
+          outcomes: ["Fewer steps", "Clearer CTA hierarchy", "Better first-session activation"],
+          process: ["Audit + funnel review", "Journey map", "Wireframes", "Prototype", "Usability checks", "UI polish"]
+        }
+      },
+      {
+        title: "Design system starter kit",
+        category: "Design System",
+        year: "2025",
+        summary: "Built tokens, components, and documentation to speed up shipping and reduce inconsistency.",
+        tags: ["Tokens", "Components", "Accessibility"],
+        details: {
+          problem: "Inconsistent UI patterns slowed development and QA.",
+          role: "System architecture + component library.",
+          outcomes: ["Reusable components", "Faster iterations", "Consistent spacing/type"],
+          process: ["Inventory", "Token setup", "Component build", "Docs", "Dev alignment"]
+        }
+      },
+      {
+        title: "Checkout UX improvements for web product",
+        category: "Web",
+        year: "2025",
+        summary: "Improved trust signals and reduced cognitive load in checkout flow.",
+        tags: ["Conversion", "UX Writing", "Web"],
+        details: {
+          problem: "Users hesitated at payment due to unclear pricing and weak trust cues.",
+          role: "UX + UI, copy, analytics review.",
+          outcomes: ["Clear pricing", "Better error states", "Cleaner layout"],
+          process: ["Heuristic review", "Competitor scan", "Wireframes", "UI", "Event tracking notes"]
+        }
+      },
+      {
+        title: "Rapid research sprint",
+        category: "Research",
+        year: "2024",
+        summary: "5 interviews + synthesis into pain points, JTBD, and a prioritized roadmap.",
+        tags: ["Interviews", "JTBD", "Insights"],
+        details: {
+          problem: "Team needed clarity on what users actually struggle with.",
+          role: "Research planning, interviewing, synthesis.",
+          outcomes: ["Clear top pain points", "Opportunity areas", "Roadmap inputs"],
+          process: ["Recruit", "Interview script", "Sessions", "Affinity mapping", "Readout"]
+        }
+      }
+    ];
+
+    // ---- DOM ----
+    const grid = document.getElementById("projectGrid");
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalTags = document.getElementById("modalTags");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Resume button: swap this with a real file URL
+    document.getElementById("downloadResume").addEventListener("click", (e) => {
+      e.preventDefault();
+      alert("Replace this with your resume link (PDF) in the code.");
+    });
+
+    function renderProjects(items){
+      grid.innerHTML = "";
+      if(!items.length){
+        grid.innerHTML = `<div class="card" style="padding:18px; grid-column: span 12;">
+          <div style="color: rgba(233,238,251,.85); font-weight:700;">No results</div>
+          <div style="color: rgba(233,238,251,.65); margin-top:6px;">Try a different keyword or category.</div>
+        </div>`;
+        return;
+      }
+
+      for(const p of items){
+        const el = document.createElement("article");
+        el.className = "project";
+        el.tabIndex = 0;
+        el.setAttribute("role","button");
+        el.setAttribute("aria-label", `Open project: ${p.title}`);
+        el.innerHTML = `
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="proj-top">
+            <h3>${escapeHtml(p.title)}</h3>
+            <span class="pill">${escapeHtml(p.category)} • ${escapeHtml(p.year)}</span>
+          </div>
+          <div class="meta">${escapeHtml(p.summary)}</div>
+          <div class="tags">
+            ${p.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+          </div>
+        `;
+        el.addEventListener("click", () => openModal(p));
+        el.addEventListener("keydown", (ev) => {
+          if(ev.key === "Enter" || ev.key === " "){
+            ev.preventDefault();
+            openModal(p);
+          }
+        });
+        grid.appendChild(el);
+      }
+    }
+
+    function openModal(p){
+      modalTitle.textContent = p.title;
+      modalTags.innerHTML = p.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+
+      const d = p.details;
+      modalBody.innerHTML = `
+        <p><strong>Summary:</strong> ${escapeHtml(p.summary)}</p>
+        <div class="split">
+          <div class="box">
+            <h4>Problem</h4>
+            <p style="margin:0; color: rgba(233,238,251,.70); line-height:1.7;">${escapeHtml(d.problem)}</p>
+          </div>
+          <div class="box">
+            <h4>My role</h4>
+            <p style="margin:0; color: rgba(233,238,251,.70); line-height:1.7;">${escapeHtml(d.role)}</p>
+          </div>
+          <div class="box">
+            <h4>Process</h4>
+            <ul>${d.process.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="box">
+            <h4>Outcomes</h4>
+            <ul>${d.outcomes.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+        </div>
+        <p style="margin-top:14px;">
+          <em>Tip:</em> Replace this modal content with real screenshots, links, and results.
+        </p>
+      `;
+
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modalClose.focus();
+    }
+
+    function closeModal(){
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if(e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => { if(e.key === "Escape" && modal.getAttribute("aria-hidden")==="false") closeModal(); });
+
+    function getFiltered(){
+      const q = (search.value || "").trim().toLowerCase();
+      const c = category.value;
+      return PROJECTS.filter(p => {
+        const matchesCategory = (c === "all") || (p.category === c);
+        const hay = (p.title + " " + p.summary + " " + p.tags.join(" ")).toLowerCase();
+        const matchesQuery = !q || hay.includes(q);
+        return matchesCategory && matchesQuery;
+      });
+    }
+
+    search.addEventListener("input", () => renderProjects(getFiltered()));
+    category.addEventListener("change", () => renderProjects(getFiltered()));
+
+    // Contact form -> mailto
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = data.get("name");
+      const email = data.get("email");
+      const subject = data.get("subject");
+      const message = data.get("message");
+
+      // Replace with your email:
+      const to = "you@example.com";
+
+      const body =
+        `Name: ${name}%0D%0A` +
+        `Email: ${email}%0D%0A%0D%0A` +
+        `${encodeURIComponent(message)}`;
+
+      const url = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${body}`;
+      window.location.href = url;
+    });
+
+    // Basic XSS-safe rendering for injected strings
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"
+      }[m]));
+    }
+
+    // Initial render
+    renderProjects(PROJECTS);
+  </script>
+</body>
+</html>
